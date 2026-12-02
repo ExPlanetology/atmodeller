@@ -7,6 +7,14 @@ under **Unreleased**, which becomes the next version when it is released.
 
 ## [Unreleased]
 
+### Fixed
+
+- A silicate melt with a species that is not dissolved and has `include_in_phase_mass=True`
+  (e.g. a liquid end-member) can again have no background mass (e.g. `mantle_melt_fraction=0`),
+  such as a melt that can evaporate completely: its mass is solved for. The check for a melt of
+  zero mass, added in 2.0.0, raised for these models; it now applies only to a melt without
+  such a species, and `is_valid_model` follows the same rule.
+
 ## [2.1.0] - 2026-11-22
 
 ### Added
