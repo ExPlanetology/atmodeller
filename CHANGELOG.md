@@ -7,6 +7,8 @@ under **Unreleased**, which becomes the next version when it is released.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-03
+
 ### Fixed
 
 - A silicate melt with a species that is not dissolved and has `include_in_phase_mass=True`
@@ -139,6 +141,7 @@ notebooks.
 - `HeuristicInitializer`, to be removed in version 3. Use `ElementPotentialInitializer`, the
   default.
 
-[Unreleased]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/ExPlanetology/atmodeller/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ExPlanetology/atmodeller/compare/v1.0.1...v2.0.0
