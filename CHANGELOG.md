@@ -7,6 +7,16 @@ under **Unreleased**, which becomes the next version when it is released.
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-03
+
+### Fixed
+
+- A silicate melt with a species that is not dissolved and has `include_in_phase_mass=True`
+  (e.g. a liquid end-member) can again have no background mass (e.g. `mantle_melt_fraction=0`),
+  such as a melt that can evaporate completely: its mass is solved for. The check for a melt of
+  zero mass, added in 2.0.0, raised for these models; it now applies only to a melt without
+  such a species, and `is_valid_model` follows the same rule.
+
 ## [2.1.0] - 2026-11-22
 
 ### Added
@@ -131,6 +141,7 @@ notebooks.
 - `HeuristicInitializer`, to be removed in version 3. Use `ElementPotentialInitializer`, the
   default.
 
-[Unreleased]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/ExPlanetology/atmodeller/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/ExPlanetology/atmodeller/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ExPlanetology/atmodeller/compare/v1.0.1...v2.0.0

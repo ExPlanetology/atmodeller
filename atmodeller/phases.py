@@ -227,6 +227,19 @@ class BasePhase(eqx.Module, Generic[TSpecies_co]):
         return self.species.number_species == 0
 
     @property
+    def has_tracked_solvent(self) -> bool:
+        """Indicates whether a species that is not dissolved has ``include_in_phase_mass=True``
+
+        The mass of such a phase is then solved for, so it can have mass without background mass,
+        and dissolved species have a solvent. Dissolved species alone are not a solvent, even if
+        they are included in the phase mass.
+        """
+        return any(
+            species.include_in_phase_mass and not isinstance(species, ReservoirSpecies)
+            for species in self.species
+        )
+
+    @property
     def log_background_mass(self) -> FloatArray:
         """Log mass of the untracked background material (kg)
 

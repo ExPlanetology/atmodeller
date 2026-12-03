@@ -104,7 +104,8 @@ def test_base_planet_update() -> None:
 
 def test_dissolved_species_raise() -> None:
     """A dissolved species raises without its gas species, outside the silicate melt, or when a
-    model has no melt to dissolve in"""
+    model has no melt to dissolve in, unless the melt has a liquid end-member included in its
+    mass"""
     H2O_d: ReservoirSpecies = ReservoirSpecies.create_dissolved(
         "H2O", solubility=get_solubility_models()["H2O_basalt_dixon95"]
     )
@@ -134,6 +135,22 @@ def test_dissolved_species_raise() -> None:
         for f in (1.0, 0.0)
     ]
     assert valid_by_model == [True, False]
+
+    # A melt with a species that is not dissolved and is included in its mass can have no
+    # background mass, e.g. a melt that can evaporate completely, since its mass is solved for
+    SiO2_l: ChemicalSpecies = ChemicalSpecies.from_end_member(
+        "liquid", formula="SiO2", include_in_phase_mass=True
+    )
+    evaporable: Planet = Planet.from_species(
+        tuple(ChemicalSpecies.create_gas(name) for name in ("SiO", "O2")),
+        silicate_melt_species=(SiO2_l,),
+        mantle_melt_fraction=0.0,
+    )
+    evaporable_model: EquilibriumModel = EquilibriumModel.from_state(
+        evaporable, mass_constraints={"Si": 1.0e18, "O": 1.1e18}
+    )
+    evaporable_model._check_melt()
+    assert bool(is_valid_model(evaporable_model.parameters))
 
 
 def test_mass_constraint_not_positive_raises() -> None:

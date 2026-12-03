@@ -246,8 +246,11 @@ class EquilibriumModel(eqx.Module):
         A melt of zero mass, e.g. with ``mantle_melt_fraction=0``, cannot dissolve anything: the
         dissolved amounts would have to be exactly zero, which the solver cannot reach, so such a
         model cannot be solved. A tiny melt mass is not a substitute, since the solubility laws
-        then put unphysical amounts into it. Nothing is checked if the melt mass is traced (inside
-        JIT), when such a model fails instead.
+        then put unphysical amounts into it. A melt with a species that is not dissolved and has
+        ``include_in_phase_mass=True`` (e.g. a liquid end-member) is not checked, since its mass
+        is solved for and it can have no background mass, e.g. a melt that can evaporate
+        completely. Nothing is checked if the melt mass is traced (inside JIT), when such a model
+        fails instead.
 
         Raises:
             ValueError: If a model has species dissolved in the silicate melt but no melt
@@ -256,7 +259,7 @@ class EquilibriumModel(eqx.Module):
         if len(phases) <= SILICATE_MELT_PHASE_INDEX:
             return
         melt: Any = phases[SILICATE_MELT_PHASE_INDEX]
-        if melt.is_empty:
+        if melt.is_empty or melt.has_tracked_solvent:
             return
 
         try:
@@ -276,7 +279,9 @@ class EquilibriumModel(eqx.Module):
                 "no melt (a melt mass of 0, e.g. mantle_melt_fraction=0). Nothing can dissolve "
                 "without melt, and a tiny melt fraction is not a substitute, since the solubility "
                 "laws then put unphysical amounts into the melt. For stages without melt, use a "
-                "model without silicate_melt_species."
+                "model without silicate_melt_species. A melt with a species that is not dissolved "
+                "and has include_in_phase_mass=True (e.g. a liquid end-member) can have a melt "
+                "mass of 0, since its mass is solved for."
             )
 
     def _check_mass(self) -> None:

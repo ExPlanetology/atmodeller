@@ -76,11 +76,12 @@ def is_valid_model(parameters: Parameters) -> Bool[Array, ""]:
 
     A model is not well posed if its active constraints do not match its unknowns, if an element of
     a condensate imposed stable has a mass constraint (its amount is not solved for), if it has
-    species dissolved in a silicate melt of zero mass (nothing can dissolve), or if a mass
-    constraint is zero or less (every species of the element would need exactly zero moles). Such
-    a model can never be solved. :meth:`~atmodeller.classes.EquilibriumModel.solve` raises for
-    these before solving, unless the parameters are traced (inside JIT), when this decides
-    instead.
+    species dissolved in a silicate melt of zero mass (nothing can dissolve; a melt with a species
+    that is not dissolved and has ``include_in_phase_mass=True`` is exempt, since its mass is
+    solved for), or if a mass constraint is zero or less (every species of the element would need
+    exactly zero moles). Such a model can never be solved.
+    :meth:`~atmodeller.classes.EquilibriumModel.solve` raises for these before solving, unless the
+    parameters are traced (inside JIT), when this decides instead.
 
     Args:
         parameters: Parameters
@@ -99,7 +100,11 @@ def is_valid_model(parameters: Parameters) -> Bool[Array, ""]:
     valid: Bool[Array, ""] = constraints_match & ~mass_on_imposed & mass_positive
 
     phases: tuple = parameters.reaction_system.phase_system.phases
-    if len(phases) > SILICATE_MELT_PHASE_INDEX and not phases[SILICATE_MELT_PHASE_INDEX].is_empty:
+    if (
+        len(phases) > SILICATE_MELT_PHASE_INDEX
+        and not phases[SILICATE_MELT_PHASE_INDEX].is_empty
+        and not phases[SILICATE_MELT_PHASE_INDEX].has_tracked_solvent
+    ):
         melt_mass: FloatArray = phases[SILICATE_MELT_PHASE_INDEX].background_mass
         valid = jnp.logical_and(valid, jnp.all(jnp.asarray(melt_mass) > 0))
 
