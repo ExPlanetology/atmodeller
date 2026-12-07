@@ -5,10 +5,10 @@ on:
     branches: [ "main" ]
     paths-ignore:
       - 'docs/**'
+  # Every pull request runs, docs-only included: the ruleset on main requires the build jobs, and a
+  # skipped workflow never reports them, which blocks the merge
   pull_request:
     branches: [ "main" ]
-    paths-ignore:
-      - 'docs/**'
   workflow_dispatch:
   # Reused by publish.yaml to test before publishing
   workflow_call:
