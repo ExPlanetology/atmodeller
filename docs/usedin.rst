@@ -15,3 +15,5 @@ Open-access links are provided where available.
 4. :cite:t:`Seidler26`
 5. :cite:t:`Bower2026`
 6. :cite:t:`Polman2026`
+7. :cite:t:`PiauletGhorayeb2026`
+8. :cite:t:`Drabon2026`
