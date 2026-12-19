@@ -7,6 +7,16 @@ under **Unreleased**, which becomes the next version when it is released.
 
 ## [Unreleased]
 
+### Added
+
+- `H2O_basalt_duan14`: the H2O solubility model of Duan (2014) reduced to a pure H2O fluid, with
+  the H2O-oxide interactions of Duan (2014) and the oxide-oxide interactions of Ghiorso et al.
+  (1983). It agrees with the C program of Yoshimura (2023) for Duan (2014) to within 0.03%.
+  Calibrated at 933-1693 K and up to 20 kbar (mostly at or below 8 kbar). Its solubility has a
+  spurious maximum near 15-17 kbar, so it should not be used above about 15 kbar. The melt
+  composition is set by the oxide wt% of `_H2O_duan14` and defaults to the MORB of Dixon et al.
+  (1995).
+
 ## [2.1.1] - 2026-12-03
 
 ### Fixed

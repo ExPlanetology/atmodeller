@@ -15,6 +15,7 @@ from jaxtyping import ArrayLike
 from atmodeller import console_logger
 from atmodeller.interfaces import RedoxBufferProtocol
 from atmodeller.solubility import get_solubility_models
+from atmodeller.solubility._duan import _H2O_duan14
 from atmodeller.solubility._hydrogen_species import _H2_chachan18
 from atmodeller.solubility.core import Solubility
 from atmodeller.thermodata import IronWustiteBuffer
@@ -232,6 +233,61 @@ def test_H2O_basalt_moore(check_values) -> None:
         TEST_FO2,
         rtol=0.1,
         pinned=26752.41892618175,
+    )
+
+
+def test_H2O_basalt_duan(check_values) -> None:
+    """Tests H2O in basalt with a pure H2O fluid :cite:p:`D14`.
+
+    Experiment 205 of :cite:t:`HBO64` on their basalt (total iron as FeO), from
+    :cite:t:`MVC98{Table 2}`: 9.40 wt% H2O at 6067 bar, 1100 C and fH2O 7687 bar. It is in the
+    calibration of :cite:t:`D14`, and the model reproduces it within 0.6 wt%. The library law
+    (MORB of :cite:t:`DSH95`) uses the same code with another composition.
+    """
+
+    function_name: str = inspect.currentframe().f_code.co_name  # type: ignore
+    solubility_model: Solubility = _H2O_duan14(
+        sio2=50.71, tio2=1.7, al2o3=14.48, feo=13.47, mno=0.22, mgo=4.68, cao=8.83, na2o=3.16,
+        k2o=0.77,
+    )  # fmt: skip
+    check_values.concentration(
+        function_name,
+        solubility_model,
+        94000,
+        7687,
+        1100 + 273.15,
+        6067,
+        TEST_FO2,
+        rtol=0.07,
+        pinned=99766.45916979427,
+    )
+
+
+def test_H2O_rhyolite_duan_program(check_values) -> None:
+    """Tests H2O in rhyolite with a pure H2O fluid against the program of :cite:t:`D14`.
+
+    The C program of :cite:t:`Y23` gives 15.730 wt% H2O for the EDF rhyolite (their Table S4)
+    at 12 kbar and 900 C, with fH2O 25100.1 bar from the equation of state of :cite:t:`DZ06`.
+    The program prints wt% to three decimals, and the small difference (3e-4) comes from its
+    rounded molar masses. This is at high pressure and low temperature, where the solve must
+    start below x = 1.
+    """
+
+    function_name: str = inspect.currentframe().f_code.co_name  # type: ignore
+    solubility_model: Solubility = _H2O_duan14(
+        sio2=77.04, tio2=0.11, al2o3=12.76, feo=0.68, mno=0.07, mgo=0.08, cao=0.58, na2o=4.07,
+        k2o=4.79,
+    )  # fmt: skip
+    check_values.concentration(
+        function_name,
+        solubility_model,
+        157300,
+        25100.1,
+        900 + 273.15,
+        12000,
+        TEST_FO2,
+        rtol=1.0e-3,
+        pinned=157258.54716124982,
     )
 
 

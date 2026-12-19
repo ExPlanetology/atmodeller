@@ -34,6 +34,7 @@ from atmodeller.solubility._hydrogen_species import (
     H2O_ano_dio_newcombe17,
     H2O_basalt_dixon95,
     H2O_basalt_dixon95_table5,
+    H2O_basalt_duan14,
     H2O_basalt_mitchell17,
     H2O_basalt_moore98,
     H2O_lunar_glass_newcombe17,
@@ -114,6 +115,9 @@ def get_solubility_catalogue() -> dict[str, CatalogueEntry[Solubility]]:
     )
     models["H2O_basalt_dixon95_table5"] = CatalogueEntry(
         H2O_basalt_dixon95_table5, ModelInfo("H2O", "basalt", ("DSH95", "SS89"))
+    )
+    models["H2O_basalt_duan14"] = CatalogueEntry(
+        H2O_basalt_duan14, ModelInfo("H2O", "basalt", ("D14", "GCR83", "Y23"))
     )
     models["H2O_basalt_mitchell17"] = CatalogueEntry(
         H2O_basalt_mitchell17, ModelInfo("H2O", "basalt", ("MGO17",))

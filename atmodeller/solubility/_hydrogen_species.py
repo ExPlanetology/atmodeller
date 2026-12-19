@@ -18,6 +18,7 @@ from atmodeller import override
 from atmodeller.eos._chabrier import H2_chabrier21_bounded
 from atmodeller.jax_utils import Scalar, as_j64, safe_exp
 from atmodeller.sci_utils import unit_conversion
+from atmodeller.solubility._duan import _H2O_duan14
 from atmodeller.solubility.core import Solubility, SolubilityPowerLaw, SolubilityPowerLawLog10
 
 H2_andesite_hirschmann12: Solubility = SolubilityPowerLawLog10(1.01058631, 0.60128868)
@@ -75,6 +76,16 @@ regular-solution speciation of :cite:t:`SS89`, and is calibrated on the experime
 maximum of 6.4% (at 5 kbar), compared with 8.1% and 13.7% for :data:`H2O_basalt_dixon95`.
 
 The model is for 1200 C only and has no temperature dependence.
+"""
+
+H2O_basalt_duan14: Solubility = _H2O_duan14()
+"""H2O in MORB liquid in equilibrium with a pure H2O fluid :cite:p:`D14`
+
+The model of :cite:t:`D14` for H2O-CO2 fluids reduced to a pure H2O fluid (see
+:class:`~atmodeller.solubility._duan._H2O_duan14`), with the composition of the MORB TT152-21-35
+of :cite:t:`DSH95` and total iron as FeO. The model is calibrated at 933-1693 K and up to 20 kbar,
+mostly at or below 8 kbar. Its solubility has a spurious maximum near 15-17 kbar and then decreases
+with pressure, so it should not be used above about 15 kbar.
 """
 
 H2O_basalt_mitchell17: Solubility = SolubilityPowerLaw(258.946, 0.669)
